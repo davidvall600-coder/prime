@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Application</h2>
+<form id="form">
+<input id="name" placeholder="Full Name" required><br><br>
+<input id="email" placeholder="Email" required><br><br>
+
+<select id="state">
+<option>California</option>
+<option>Texas</option>
+<option>Florida</option>
+<option>New York</option>
+</select><br><br>
+
+<button>Submit</button>
+</form>
+
+<script>
+document.getElementById('form').onsubmit = async (e)=>{
+e.preventDefault();
+await fetch('/api/apply',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({
+name:document.getElementById('name').value,
+email:document.getElementById('email').value,
+state:document.getElementById('state').value
+})
+});
+window.location='approval.html';
+}
+</script>
+</body>
+</html>
